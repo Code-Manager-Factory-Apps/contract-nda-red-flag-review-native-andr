@@ -1,5 +1,11 @@
 import './style.css';
-import { createPlatformAdapter } from './platform/runtime';
+import { createPlatformAdapter, isTauriRuntime } from './platform/runtime';
+
+if ('serviceWorker' in navigator && !isTauriRuntime()) {
+  window.addEventListener('load', () => {
+    void navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => undefined);
+  });
+}
 
 const root = document.querySelector<HTMLElement>('#app');
 if (!root) throw new Error('Application root is missing.');
