@@ -1,0 +1,16 @@
+[package]
+name = "agreement-review"
+version = "0.1.0"
+description = "Private, on-device agreement review"
+authors = ["Agreement Review"]
+edition = "2021"
+
+[lib]
+name = "agreement_review_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
