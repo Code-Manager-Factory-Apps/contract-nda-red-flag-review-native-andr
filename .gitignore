@@ -5,3 +5,7 @@ target/
 __pycache__/
 .dart_tool/
 build/
+/app/node_modules
+/app/dist
+/src-tauri/target
+/src-tauri/gen
