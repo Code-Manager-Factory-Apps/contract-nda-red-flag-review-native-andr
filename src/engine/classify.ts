@@ -18,7 +18,8 @@ export function classifyAgreement(text: string, override?: AgreementType): Class
       scores[type] += Math.min(matches.length, 4);
     }
   }
-  const ranked = (['nda', 'services', 'employment'] as const).sort((a, b) => scores[b] - scores[a]);
+  const ranked: Exclude<AgreementType, 'general'>[] = ['nda', 'services', 'employment'];
+  ranked.sort((a, b) => scores[b] - scores[a]);
   const winner = ranked[0];
   const suggestedType: AgreementType = scores[winner] >= 2 && scores[winner] > scores[ranked[1]] ? winner : 'general';
   return { suggestedType, scores, overridden: override !== undefined, effectiveType: override ?? suggestedType };

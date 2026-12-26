@@ -4,10 +4,10 @@
   "version": "0.1.0",
   "identifier": "org.local.agreementreview",
   "build": {
-    "beforeDevCommand": "npm --prefix ../app run dev",
+    "beforeDevCommand": "npm run dev",
     "devUrl": "http://127.0.0.1:5173",
-    "beforeBuildCommand": "npm --prefix ../app run build",
-    "frontendDist": "../app/dist"
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
   },
   "app": {
     "windows": [
